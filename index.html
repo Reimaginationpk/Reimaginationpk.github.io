@@ -80,7 +80,7 @@ footer{padding:34px 0;text-align:center;color:var(--mute);font-size:14px;border-
     <a class="btn" href="https://github.com/reimaginationpk/reimaginationpk.github.io/releases/latest/download/reimagination2.apk">⬇ Descargar para Android</a>
     <div class="meta">
       <span>Versión <b id="ver">2.2.5</b></span>
-      <span>Tamaño <b>179 MB</b></span>
+      <span>Tamaño <b id="tam">179 MB</b></span>
       <span>PC: <b>próximamente</b></span>
       <span><i class="dot" id="dot"></i>Mundo Navilan: <b id="est">comprobando…</b></span>
     </div>
@@ -136,6 +136,7 @@ const pj=[['dante','Dante','Protagonista',1],['laura','Laura','Protagonista',1],
 document.getElementById('pj').innerHTML=pj.map(([f,n,r,m])=>`<div class="${m?'main':''}"><img src="img/${f}.png" alt="${n}" width="172" height="172"><h3>${n}</h3><small>${r}</small></div>`).join('');
 document.getElementById('chis').innerHTML=Array.from({length:26},()=>`<i style="left:${Math.random()*100}%;top:${60+Math.random()*50}%;animation-duration:${5+Math.random()*7}s;animation-delay:${-Math.random()*10}s"></i>`).join('');
 const put=(id,t)=>document.getElementById(id).textContent=t;
+fetch('https://api.github.com/repos/reimaginationpk/reimaginationpk.github.io/releases/latest').then(r=>r.json()).then(r=>{const a=(r.assets||[]).find(x=>x.name==='reimagination2.apk');if(r.tag_name)put('ver',r.tag_name.replace(/^v/,''));if(a)put('tam',Math.round(a.size/1048576)+' MB');}).catch(()=>{});
 fetch('https://mundo-navilan.xplataformas792.workers.dev/estado').then(r=>r.json()).then(s=>{
   put('num',String(s.jugadores|0));put('lim','Plazas: '+(s.limite|0));
   put('est',s.abierto?'abierto':'cerrado');document.getElementById('dot').classList.toggle('on',!!s.abierto);
