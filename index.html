@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokémon Re:Imagination</title>
+<meta name="claude:search" content="Página web de un juego de fans de Pokémon hecho en HTML para Android. Tiene botón de descarga de la app, capturas del juego, los personajes jugables y el estado del servidor online. Estilo azul oscuro con brillos y partículas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b1e;--band:#0a1838;--vino:#1f5fd6;--rojo:#3fb4ff;--ink:#eef5ff;--mute:#a9bddf;--line:#1b2f5c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h2{font:800 clamp(28px,5vw,42px)/1.05 "Exo 2",sans-serif;margin:0 0 18px}
+h3{font:800 20px/1.2 "Exo 2",sans-serif;margin:0 0 6px}
+.w{max-width:1180px;margin:auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:5;background:rgba(5,11,30,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
+nav b{font:800 18px "Exo 2";margin-right:auto;color:var(--rojo)}
+nav b,nav a{flex:none}
+nav a{text-decoration:none;color:var(--mute);font-weight:600;font-size:14px;padding:8px 10px;border-radius:10px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--line)}
+header{position:relative;overflow:hidden;padding:34px 0 56px;text-align:center;background:linear-gradient(180deg,rgba(3,8,26,.55),rgba(5,11,30,.95) 85%),url(img/fondo.jpg) center/cover}
+header::before{content:'';position:absolute;inset:-40%;background:radial-gradient(circle at 50% 40%,rgba(63,180,255,.35),transparent 45%),conic-gradient(from 0deg,transparent,rgba(31,95,214,.25),transparent 30%);animation:gira 18s linear infinite;pointer-events:none}
+header .w{position:relative}
+@keyframes gira{to{transform:rotate(360deg)}}
+.chis{position:absolute;inset:0;pointer-events:none}.chis i{position:absolute;width:4px;height:4px;border-radius:50%;background:#bfe6ff;box-shadow:0 0 10px #3fb4ff;animation:sube linear infinite}
+@keyframes sube{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-420px);opacity:0}}
+header img{width:min(760px,100%);display:block;margin:0 auto;filter:drop-shadow(0 0 24px rgba(63,180,255,.5))}
+.sub{color:var(--mute);margin:4px 0 22px;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#3fb4ff,#1f5fd6);color:#fff;animation:late 2.4s ease-in-out infinite;text-decoration:none;font:800 19px "Exo 2";padding:15px 30px;border-radius:16px;box-shadow:0 8px 30px rgba(63,180,255,.45)}
+@keyframes late{50%{box-shadow:0 8px 44px rgba(63,180,255,.85);transform:scale(1.03)}}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible,nav a:focus-visible,.car button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:20px;color:var(--mute);font-size:14px}
+.meta span b{color:var(--ink)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#666;margin-right:6px}
+.dot.on{background:#3ddc84}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section:nth-of-type(even){background:linear-gradient(180deg,var(--band),#071230)}
+.car{position:relative}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.track figure{flex:0 0 min(86%,620px);margin:0;scroll-snap-align:center}
+.track img{width:100%;display:block;border-radius:14px;border:2px solid #2c5bb5;box-shadow:0 10px 30px rgba(0,0,0,.5);image-rendering:pixelated}
+figcaption{color:var(--mute);font-size:14px;margin-top:6px}
+.car button{width:44px;height:44px;border-radius:50%;border:0;background:var(--vino);color:#fff;font-size:20px;cursor:pointer}
+.ctr{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.pj{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.pj div{background:radial-gradient(circle at 50% 35%,#1d4a9e,#0b1a3d 70%);transition:transform .2s,box-shadow .2s;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.pj img{width:172px;max-width:100%;height:auto;image-rendering:pixelated;display:block;margin:0 auto 6px}
+.pj small{color:var(--mute)}
+.pj div:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(63,180,255,.35)}
+.pj .main{border-color:#3fb4ff;box-shadow:0 0 22px rgba(63,180,255,.35)}
+.nov{display:grid;gap:12px}
+.nov article{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.nov b{font:800 22px "Exo 2";color:var(--rojo)}
+.nov p{margin:0;color:var(--mute)}
+.on2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;align-items:start}
+.big{font:800 54px/1 "Exo 2";color:var(--rojo)}
+ul{padding-left:20px;margin:8px 0;color:var(--mute)}
+.prj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.prj div{border:1px solid var(--line);border-radius:16px;padding:20px;background:#120a0e}
+.caja{border:1px solid var(--line);border-radius:16px;padding:20px;background:#0b1a3d}.caja p{color:var(--mute);margin:6px 0 0}
+.prj p{color:var(--mute);margin:0}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:20px;background:var(--line);color:var(--mute);margin-top:10px}
+footer{padding:34px 0;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b>Re:Imagination</b><a href="#descargar">Descargar</a><a href="#capturas">Capturas</a><a href="#personajes">Personajes</a><a href="#online">Online</a></div></nav>
+
+<header id="descargar">
+  <div class="chis" id="chis"></div>
+  <div class="w">
+    <img src="img/logo.webp" alt="Pokémon Re:Imagination">
+    <p class="sub">Reloaded Edition · un juego de fans hecho por Navi</p>
+    <a class="btn" href="https://reimagination-descarga.xplataformas792.workers.dev">⬇ Descargar para Android</a>
+    <div class="meta">
+      <span>Versión <b id="ver">2.2.5</b></span>
+      <span>Tamaño <b>179 MB</b></span>
+      <span>PC: <b>próximamente</b></span>
+      <span><i class="dot" id="dot"></i>Mundo Navilan: <b id="est">comprobando…</b></span>
+    </div>
+  </div>
+</header>
+
+<section id="capturas">
+  <div class="w car">
+    <h2>Así se ve</h2>
+    <div class="track" id="track"></div>
+    <div class="ctr"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
+  </div>
+</section>
+
+<section id="personajes">
+  <div class="w">
+    <h2>Elige a tu protagonista</h2>
+    <div class="pj" id="pj"></div>
+  </div>
+</section>
+
+<section id="online">
+  <div class="w on2">
+    <div>
+      <h2>Mundo Navilan</h2>
+      <p>El mundo online del juego. Entra desde el menú <b>Multijugador</b> y verás a los demás jugadores moviéndose por el mapa con su Pokémon acompañante.</p>
+      <ul>
+        <li>Tecla <b>G</b>: lista de jugadores conectados</li>
+        <li>Tecla <b>U</b>: chat global y mensajes privados</li>
+        <li><b>Z</b> delante de otro jugador: combatir</li>
+      </ul>
+    </div>
+    <div class="caja">
+      <span class="big" id="num">–</span>
+      <p id="numt">jugadores conectados ahora</p>
+      <span class="tag" id="lim">Plazas: 5</span>
+    </div>
+  </div>
+</section>
+
+<footer>Producido por Navi · Pokémon Re:Imagination es un juego de fans sin ánimo de lucro.<br>Pokémon y sus personajes pertenecen a Nintendo, Game Freak y The Pokémon Company.</footer>
+
+<script>
+{
+const caps=[['cap1','Pueblo inicial, delante del laboratorio'],['cap2','Campo de combate'],['cap3','Ruta 1'],['cap4','Tramo corto, de noche'],['cap5','Camino del bosque']];
+document.getElementById('track').innerHTML=caps.map(([f,t])=>`<figure><img src="img/${f}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
+const tr=document.getElementById('track');
+const step=d=>tr.scrollBy({left:d*tr.clientWidth*.8,behavior:'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+tr.tabIndex=0;tr.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1)});
+const pj=[['dante','Dante','Protagonista',1],['laura','Laura','Protagonista',1],['navi','Navi','Personaje jugable'],['shiro','Shiro','Personaje jugable'],['gabriel','Gabriel','Personaje jugable'],['thony','Thony','Personaje jugable']];
+document.getElementById('pj').innerHTML=pj.map(([f,n,r,m])=>`<div class="${m?'main':''}"><img src="img/${f}.png" alt="${n}" width="172" height="172"><h3>${n}</h3><small>${r}</small></div>`).join('');
+document.getElementById('chis').innerHTML=Array.from({length:26},()=>`<i style="left:${Math.random()*100}%;top:${60+Math.random()*50}%;animation-duration:${5+Math.random()*7}s;animation-delay:${-Math.random()*10}s"></i>`).join('');
+const put=(id,t)=>document.getElementById(id).textContent=t;
+fetch('https://mundo-navilan.xplataformas792.workers.dev/estado').then(r=>r.json()).then(s=>{
+  put('num',String(s.jugadores|0));put('lim','Plazas: '+(s.limite|0));
+  put('est',s.abierto?'abierto':'cerrado');document.getElementById('dot').classList.toggle('on',!!s.abierto);
+}).catch(()=>{put('est','sin datos');put('numt','jugadores conectados')});
+}
+</script>
+</body>
+</html>
