@@ -1,7 +1,12 @@
 name: Publicar APK
+# Dos formas:
+#  1) push a main cambiando apk/version.txt -> descarga la URL de apk/origen.txt
+#  2) push de una rama nueva subida-<version> con apk/version.txt y la APK en trozos
+#     apk/parte.000, apk/parte.001... (cada uno < 100 MB, `split -b 90M -d -a 3 app.apk apk/parte.`)
 on:
   push:
-    paths: ['apk/version.txt']
+    branches: ['main', 'subida-*']
+    paths: ['apk/version.txt', 'apk/parte.*']
 permissions:
   contents: write
 jobs:
@@ -9,13 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Descargar y publicar
+      - name: Juntar o descargar y publicar
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(tr -d ' \n' < apk/version.txt)
-          URL=$(tr -d ' \n' < apk/origen.txt)
-          curl -fL --retry 3 -o reimagination2.apk "$URL"
+          if ls apk/parte.* >/dev/null 2>&1; then
+            cat $(ls apk/parte.* | sort) > reimagination2.apk
+          else
+            curl -fL --retry 3 -o reimagination2.apk "$(tr -d ' \n' < apk/origen.txt)"
+          fi
           ls -la reimagination2.apk
           cp reimagination2.apk "reimagination2-$V.apk"
-          gh release create "v$V" reimagination2.apk "reimagination2-$V.apk" --title "Pokémon Re:Imagination $V" --notes "Descarga para Android." --latest || gh release upload "v$V" reimagination2.apk "reimagination2-$V.apk" --clobber
+          gh release create "v$V" reimagination2.apk "reimagination2-$V.apk" --target main --title "Pokémon Re:Imagination $V" --notes "Descarga para Android." --latest || gh release upload "v$V" reimagination2.apk "reimagination2-$V.apk" --clobber
