@@ -126,7 +126,7 @@ footer{padding:34px 0;text-align:center;color:var(--mute);font-size:14px;border-
 
 <script>
 {
-const caps=[['cap1','Pueblo inicial, delante del laboratorio'],['cap2','Campo de combate'],['cap3','Ruta 1'],['cap4','Tramo corto, de noche'],['cap5','Camino del bosque']];
+const caps=[['cap1','Pueblo inicial, delante del laboratorio'],['cap2','Campo de combate'],['cap3','Ruta 1'],['cap4','Tramo corto'],['cap5','Camino del bosque']];
 document.getElementById('track').innerHTML=caps.map(([f,t])=>`<figure><img src="img/${f}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
 const tr=document.getElementById('track');
 const step=d=>tr.scrollBy({left:d*tr.clientWidth*.8,behavior:'smooth'});
