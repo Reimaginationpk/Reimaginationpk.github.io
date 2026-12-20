@@ -26,4 +26,4 @@ jobs:
           fi
           ls -la reimagination2.apk
           cp reimagination2.apk "reimagination2-$V.apk"
-          gh release create "v$V" reimagination2.apk "reimagination2-$V.apk" --target main --title "Pokémon Re:Imagination $V" --notes "Descarga para Android." --latest || gh release upload "v$V" reimagination2.apk "reimagination2-$V.apk" --clobber
+          gh release create "v$V" reimagination2.apk "reimagination2-$V.apk" --target main --title "Pokémon Re:Imagination $V" --notes "Hecho por fans, para fans · Sin ánimo de lucro. Descarga para Android." --latest || gh release upload "v$V" reimagination2.apk "reimagination2-$V.apk" --clobber
